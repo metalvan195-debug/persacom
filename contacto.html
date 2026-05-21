@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Persacom | Contacto</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#2563eb;
+    --dark:#0f172a;
+    --dark2:#020617;
+    --gray:#94a3b8;
+    --light:#f1f5f9;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    background:var(--light);
+    color:#1e293b;
+    overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    z-index:1000;
+    padding:18px 70px;
+
+    backdrop-filter:blur(18px);
+    background:rgba(15,23,42,0.55);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.header-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* ================= LOGO ================= */
+
+.logo-container{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo-imagen{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid rgba(255,255,255,0.4);
+    transition:0.4s;
+}
+
+.logo-imagen:hover{
+    transform:rotate(5deg) scale(1.05);
+}
+
+.titulo-empresa h1{
+    color:white;
+    font-size:30px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.titulo-empresa p{
+    color:#cbd5e1;
+    font-size:13px;
+}
+
+/* ================= NAV ================= */
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:8px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:500;
+    transition:0.35s;
+}
+
+nav a:hover{
+    background:rgba(255,255,255,0.12);
+    transform:translateY(-2px);
+}
+
+.activo{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    box-shadow:0 8px 20px rgba(37,99,235,0.35);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:60vh;
+
+    background:
+    linear-gradient(rgba(2,6,23,0.82), rgba(15,23,42,0.88)),
+    url('https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1600&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+    padding:140px 20px 80px;
+    position:relative;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(37,99,235,0.15);
+    filter:blur(120px);
+    border-radius:50%;
+    top:10%;
+    left:5%;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+}
+
+.hero-content h2{
+    color:white;
+    font-size:70px;
+    margin-bottom:25px;
+    font-weight:800;
+}
+
+.hero-content span{
+    color:#60a5fa;
+}
+
+.hero-content p{
+    color:#dbe4ee;
+    font-size:20px;
+    line-height:1.8;
+}
+
+/* ================= MAIN ================= */
+
+main{
+    max-width:1400px;
+    margin:auto;
+    padding:100px 8%;
+}
+
+/* ================= CONTACTO ================= */
+
+.contacto-wrapper{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+}
+
+.card{
+    background:white;
+    border-radius:28px;
+    padding:45px 35px;
+    transition:0.4s;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.05);
+
+    border:1px solid rgba(0,0,0,0.04);
+
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:120px;
+    height:120px;
+    background:rgba(37,99,235,0.08);
+    border-radius:50%;
+    top:-40px;
+    right:-40px;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.12);
+}
+
+.card h3{
+    font-size:30px;
+    margin-bottom:30px;
+    color:#0f172a;
+}
+
+/* ================= ITEMS ================= */
+
+.contacto-item{
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:20px;
+    background:#f8fafc;
+    transition:0.3s;
+}
+
+.contacto-item:hover{
+    background:white;
+    transform:translateY(-4px);
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.contacto-icono{
+    min-width:60px;
+    height:60px;
+    border-radius:18px;
+
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:28px;
+    color:white;
+
+    box-shadow:0 5px 15px rgba(37,99,235,0.3);
+}
+
+.contacto-item strong{
+    display:block;
+    margin-bottom:5px;
+    color:#0f172a;
+    font-size:17px;
+}
+
+.contacto-item p{
+    color:#64748b;
+    font-size:14px;
+}
+
+/* ================= REDES ================= */
+
+.redes-sociales{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:30px;
+}
+
+.red-social{
+    text-decoration:none;
+    color:white;
+    padding:14px 22px;
+    border-radius:14px;
+    font-weight:600;
+    transition:0.3s;
+
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+.red-social:hover{
+    transform:translateY(-4px);
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+}
+
+/* ================= FORM ================= */
+
+.form-group{
+    margin-bottom:22px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#0f172a;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    width:100%;
+    padding:16px;
+    border-radius:14px;
+    border:1px solid #dbe4ee;
+    background:#f8fafc;
+    font-size:15px;
+    font-family:'Montserrat',sans-serif;
+    transition:0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+    outline:none;
+    border-color:#2563eb;
+    background:white;
+    box-shadow:0 0 0 4px rgba(37,99,235,0.12);
+}
+
+textarea{
+    resize:none;
+    min-height:160px;
+}
+
+/* ================= BOTONES ================= */
+
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    padding:16px 34px;
+    border-radius:14px;
+    font-weight:600;
+    transition:0.35s;
+}
+
+.btn-principal{
+    width:100%;
+    border:none;
+    cursor:pointer;
+
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+
+    box-shadow:0 10px 25px rgba(37,99,235,0.35);
+}
+
+.btn-principal:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 35px rgba(37,99,235,0.45);
+}
+
+.whatsapp-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-top:30px;
+
+    background:#25D366;
+    color:white;
+
+    text-decoration:none;
+    padding:16px 28px;
+    border-radius:14px;
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.whatsapp-btn:hover{
+    transform:translateY(-4px);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    margin-top:120px;
+    background:#020617;
+    color:#cbd5e1;
+    text-align:center;
+    padding:55px 20px;
+}
+
+footer p{
+    margin:10px 0;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:950px){
+
+    header{
+        padding:18px 20px;
+    }
+
+    .header-container{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero-content h2{
+        font-size:46px;
+    }
+
+    .hero-content p{
+        font-size:18px;
+    }
+
+    .contacto-wrapper{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hero{
+        padding:140px 20px 80px;
+    }
+
+    .hero-content h2{
+        font-size:34px;
+    }
+
+    .card{
+        padding:30px 22px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="header-container">
+
+<div class="logo-container">
+
+<img src="persacom.jpeg" alt="Persacom" class="logo-imagen">
+
+<div class="titulo-empresa">
+<h1>Persacom</h1>
+<p>Soluciones Tecnológicas Corporativas</p>
+</div>
+
+</div>
+
+<nav>
+
+<ul>
+<li><a href="index.html">Inicio</a></li>
+<li><a href="nosotros.html">Nosotros</a></li>
+<li><a href="servicios.html">Servicios</a></li>
+<li><a href="computadoras.html">Computadoras</a></li>
+<li><a href="mantenimiento.html">Mantenimiento</a></li>
+<li><a href="ubicacion.html">Ubicación</a></li>
+<li><a href="contacto.html" class="activo">Contacto</a></li>
+</ul>
+
+</nav>
+
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h2>
+Contácta<span>nos</span>
+</h2>
+
+<p>
+Nuestro equipo está listo para ayudarte
+con soporte técnico, mantenimiento,
+ventas y soluciones tecnológicas profesionales.
+</p>
+
+</div>
+
+</section>
+
+<!-- MAIN -->
+
+<main>
+
+<div class="contacto-wrapper">
+
+<!-- INFORMACION -->
+
+<div class="card">
+
+<h3>Información de Contacto</h3>
+
+<div class="contacto-item">
+
+<div class="contacto-icono">📞</div>
+
+<div>
+<strong>Teléfono</strong>
+(03) 282-1234
+</div>
+
+</div>
+
+<div class="contacto-item">
+
+<div class="contacto-icono">📱</div>
+
+<div>
+<strong>WhatsApp</strong>
++593 98 765 4321
+<p>Atención rápida y soporte inmediato</p>
+</div>
+
+</div>
+
+<div class="contacto-item">
+
+<div class="contacto-icono">✉️</div>
+
+<div>
+<strong>Correo Electrónico</strong>
+ventas@persacom.com.ec
+<p>info@persacom.com.ec</p>
+</div>
+
+</div>
+
+<div class="contacto-item">
+
+<div class="contacto-icono">📍</div>
+
+<div>
+<strong>Dirección</strong>
+Bolívar y Tomás Sevilla, Ambato
+<p>Edificio Persacom</p>
+</div>
+
+</div>
+
+<h3 style="margin-top:35px;">Síguenos</h3>
+
+<div class="redes-sociales">
+
+<a href="https://www.facebook.com/p/Persacom-Ambato-100064917373967/" class="red-social">📘 Facebook</a>
+<a href="https://www.instagram.com/persacomperez/" class="red-social">📷 Instagram</a>
+
+</div>
+
+<a href="https://wa.me/593987654321"
+class="whatsapp-btn"
+target="_blank">
+
+📲 Escribir por WhatsApp
+
+</a>
+
+</div>
+
+<!-- FORMULARIO -->
+
+<div class="card">
+
+<h3>Envíanos un Mensaje</h3>
+
+<form>
+
+<div class="form-group">
+<label>Nombre completo *</label>
+<input type="text" placeholder="Ingresa tu nombre">
+</div>
+
+<div class="form-group">
+<label>Correo electrónico *</label>
+<input type="email" placeholder="ejemplo@gmail.com">
+</div>
+
+<div class="form-group">
+<label>Teléfono</label>
+<input type="tel" placeholder="+593">
+</div>
+
+<div class="form-group">
+
+<label>Asunto *</label>
+
+<select>
+<option>Selecciona una opción</option>
+<option>Ventas</option>
+<option>Soporte técnico</option>
+<option>Mantenimiento</option>
+<option>Cotización</option>
+<option>Otro</option>
+</select>
+
+</div>
+
+<div class="form-group">
+<label>Mensaje *</label>
+<textarea placeholder="Escribe tu mensaje aquí..."></textarea>
+</div>
+
+<button type="submit" class="btn btn-principal">
+Enviar Mensaje
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</main>
+
+<footer>
+
+<p>© 2026 Persacom - Ambato, Ecuador</p>
+
+<p>
+Tecnología • Redes • Soporte Técnico • Soluciones Empresariales
+</p>
+
+</footer>
+
+</body>
+</html>

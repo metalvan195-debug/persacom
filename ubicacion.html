@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Persacom | Ubicación</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#2563eb;
+    --dark:#0f172a;
+    --dark2:#020617;
+    --gray:#94a3b8;
+    --light:#f8fafc;
+    --white:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    background:#f1f5f9;
+    color:#1e293b;
+    overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    z-index:1000;
+    padding:18px 70px;
+
+    backdrop-filter:blur(18px);
+    background:rgba(15,23,42,0.55);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.header-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo-container{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo-imagen{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid rgba(255,255,255,0.4);
+    transition:0.4s;
+}
+
+.logo-imagen:hover{
+    transform:rotate(5deg) scale(1.05);
+}
+
+/* ===== CORRECCIÓN DE COLOR ===== */
+
+.titulo-empresa h1{
+    color:white;
+    font-size:30px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.titulo-empresa p{
+    color:white;
+    font-size:13px;
+    opacity:0.9;
+}
+
+/* ================= NAV ================= */
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:8px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:500;
+    transition:0.35s;
+    position:relative;
+}
+
+nav a:hover{
+    background:rgba(255,255,255,0.12);
+    transform:translateY(-2px);
+}
+
+.activo{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    box-shadow:0 8px 20px rgba(37,99,235,0.35);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:65vh;
+
+    background:
+    linear-gradient(rgba(2,6,23,0.84), rgba(15,23,42,0.88)),
+    url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5ce?auto=format&fit=crop&w=1600&q=80');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+    padding:170px 20px 100px;
+    position:relative;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(37,99,235,0.15);
+    filter:blur(120px);
+    border-radius:50%;
+    top:10%;
+    left:5%;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+}
+
+.hero-content h2{
+    color:white;
+    font-size:72px;
+    font-weight:800;
+    margin-bottom:25px;
+    line-height:1.1;
+}
+
+.hero-content span{
+    color:#60a5fa;
+}
+
+.hero-content p{
+    color:#dbe4ee;
+    font-size:21px;
+    line-height:1.8;
+}
+
+/* ================= MAIN ================= */
+
+main{
+    max-width:1400px;
+    margin:auto;
+    padding:100px 7%;
+}
+
+/* ================= TITULO ================= */
+
+.titulo{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.titulo h2{
+    font-size:50px;
+    margin-bottom:18px;
+    color:var(--dark);
+}
+
+.titulo p{
+    max-width:760px;
+    margin:auto;
+    color:var(--gray);
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* ================= GRID ================= */
+
+.ubicacion-container{
+    display:grid;
+    grid-template-columns:1fr 1.1fr;
+    gap:35px;
+    align-items:start;
+}
+
+/* ================= CARDS ================= */
+
+.info-card,
+.mapa-container{
+    background:var(--white);
+    border-radius:28px;
+    padding:40px 35px;
+    position:relative;
+    overflow:hidden;
+
+    border:1px solid rgba(0,0,0,0.04);
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.05);
+
+    transition:0.4s;
+}
+
+.info-card::before,
+.mapa-container::before{
+    content:'';
+    position:absolute;
+    width:120px;
+    height:120px;
+    background:rgba(37,99,235,0.08);
+    border-radius:50%;
+    top:-40px;
+    right:-40px;
+}
+
+.info-card:hover,
+.mapa-container:hover{
+    transform:translateY(-10px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.12);
+}
+
+.info-card{
+    margin-bottom:25px;
+}
+
+.info-card h3,
+.mapa-container h3{
+    font-size:28px;
+    margin-bottom:25px;
+    color:var(--dark);
+    position:relative;
+    z-index:2;
+}
+
+.info-card p{
+    color:var(--gray);
+    margin-bottom:16px;
+    line-height:1.8;
+    font-size:15px;
+    position:relative;
+    z-index:2;
+}
+
+.info-card strong{
+    color:var(--dark);
+}
+
+/* ================= HORARIOS ================= */
+
+.horario-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+    border-bottom:1px solid #e2e8f0;
+    color:var(--gray);
+}
+
+.horario-item:last-child{
+    border-bottom:none;
+}
+
+.dias{
+    font-weight:700;
+    color:var(--dark);
+}
+
+/* ================= MAPA ================= */
+
+.mapa-container iframe{
+    width:100%;
+    height:620px;
+    border:none;
+    border-radius:20px;
+    position:relative;
+    z-index:2;
+}
+
+/* ================= CTA ================= */
+
+.cta{
+    margin-top:100px;
+    border-radius:35px;
+    overflow:hidden;
+
+    background:
+    linear-gradient(135deg,#0f172a,#1e293b);
+
+    position:relative;
+}
+
+.cta::before{
+    content:'';
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:rgba(37,99,235,0.18);
+    border-radius:50%;
+    right:-120px;
+    top:-120px;
+    filter:blur(20px);
+}
+
+.cta-content{
+    position:relative;
+    z-index:2;
+    padding:80px 50px;
+    text-align:center;
+    color:white;
+}
+
+.cta h2{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.cta p{
+    max-width:800px;
+    margin:auto;
+    color:#cbd5e1;
+    line-height:1.8;
+    margin-bottom:35px;
+    font-size:18px;
+}
+
+/* ================= BOTON ================= */
+
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    padding:16px 34px;
+    border-radius:14px;
+    font-weight:600;
+    transition:0.35s;
+}
+
+.btn-principal{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    box-shadow:0 10px 25px rgba(37,99,235,0.35);
+}
+
+.btn-principal:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 35px rgba(37,99,235,0.45);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    margin-top:120px;
+    background:var(--dark2);
+    color:#cbd5e1;
+    text-align:center;
+    padding:55px 20px;
+}
+
+footer p{
+    margin:10px 0;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px){
+
+    .ubicacion-container{
+        grid-template-columns:1fr;
+    }
+
+    .mapa-container iframe{
+        height:500px;
+    }
+
+}
+
+@media(max-width:950px){
+
+    header{
+        padding:18px 20px;
+    }
+
+    .header-container{
+        flex-direction:column;
+        justify-content:center;
+    }
+
+    nav ul{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .hero-content h2{
+        font-size:48px;
+    }
+
+    .hero-content p{
+        font-size:18px;
+    }
+
+    .titulo h2{
+        font-size:38px;
+    }
+
+    .cta-content{
+        padding:60px 30px;
+    }
+
+    .cta h2{
+        font-size:36px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hero{
+        padding:150px 20px 90px;
+    }
+
+    .hero-content h2{
+        font-size:36px;
+    }
+
+    .info-card,
+    .mapa-container{
+        padding:30px 22px;
+    }
+
+    .mapa-container iframe{
+        height:400px;
+    }
+
+    .horario-item{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:6px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="header-container">
+
+<div class="logo-container">
+
+<img src="persacom.jpeg" alt="Persacom" class="logo-imagen">
+
+<div class="titulo-empresa">
+<h1>Persacom</h1>
+<p>Soluciones Tecnológicas Corporativas</p>
+</div>
+
+</div>
+
+<nav>
+
+<ul>
+<li><a href="index.html">Inicio</a></li>
+<li><a href="nosotros.html">Nosotros</a></li>
+<li><a href="servicios.html">Servicios</a></li>
+<li><a href="computadoras.html">Computadoras</a></li>
+<li><a href="mantenimiento.html">Mantenimiento</a></li>
+<li><a href="ubicacion.html" class="activo">Ubicación</a></li>
+<li><a href="contacto.html">Contacto</a></li>
+</ul>
+
+</nav>
+
+</div>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h2>
+Nuestra <span>Ubicación</span>
+</h2>
+
+<p>
+Visítanos en el corazón de Ambato y recibe
+atención tecnológica profesional con soporte
+rápido, moderno y personalizado.
+</p>
+
+</div>
+
+</section>
+
+<!-- ================= MAIN ================= -->
+
+<main>
+
+<div class="titulo">
+
+<h2>Encuéntranos Fácilmente</h2>
+
+<p>
+Nuestra oficina se encuentra en una ubicación estratégica
+con acceso rápido desde distintos puntos de la ciudad.
+</p>
+
+</div>
+
+<div class="ubicacion-container">
+
+<!-- INFORMACION -->
+
+<div>
+
+<div class="info-card">
+
+<h3>📍 Dirección</h3>
+
+<p><strong>Calle:</strong> Bolívar y Tomás Sevilla</p>
+<p><strong>Edificio:</strong> Persacom - Primer Piso</p>
+<p><strong>Ciudad:</strong> Ambato, Tungurahua</p>
+<p><strong>Código Postal:</strong> 180150</p>
+
+<p>
+<strong>Referencia:</strong>
+Frente al Banco Pichincha y a media cuadra del Parque Montalvo.
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>🕒 Horarios de Atención</h3>
+
+<div class="horario-item">
+<span class="dias">Lunes - Viernes</span>
+<span>08:30 AM - 07:00 PM</span>
+</div>
+
+<div class="horario-item">
+<span class="dias">Sábados</span>
+<span>09:00 AM - 02:00 PM</span>
+</div>
+
+<div class="horario-item">
+<span class="dias">Domingos</span>
+<span>Cerrado</span>
+</div>
+
+<div class="horario-item">
+<span class="dias">Feriados</span>
+<span>Horario especial</span>
+</div>
+
+</div>
+
+<div class="info-card">
+
+<h3>🚗 Cómo Llegar</h3>
+
+<p>
+<strong>Transporte público:</strong>
+Líneas urbanas con parada cercana a Plaza Montalvo.
+</p>
+
+<p>
+<strong>En vehículo:</strong>
+Disponibilidad de parqueaderos públicos alrededor.
+</p>
+
+<p>
+<strong>A pie:</strong>
+A pocos minutos del Mercado Central y la Catedral.
+</p>
+
+</div>
+
+</div>
+
+<!-- MAPA -->
+
+<div class="mapa-container">
+
+<h3>🗺️ Mapa de Ubicación</h3>
+
+<iframe
+src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8864467965486!2d-78.62848302679276!3d-1.2383631355719424!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91d381bba8592d27%3A0x2f055c7ded3e64c0!2sTom%C3%A1s%20Sevilla%20%26%20Sim%C3%B3n%20Bol%C3%ADvar%2C%20180109%20Ambato!5e0!3m2!1ses-419!2sec!4v1772162164463!5m2!1ses-419!2sec"
+allowfullscreen=""
+loading="lazy">
+</iframe>
+
+</div>
+
+</div>
+
+<!-- ================= CTA ================= -->
+
+<div class="cta">
+
+<div class="cta-content">
+
+<h2>¿Necesitas Ayuda Tecnológica?</h2>
+
+<p>
+Nuestro equipo está listo para ayudarte
+con soporte técnico, mantenimiento y soluciones
+profesionales para tu hogar o empresa.
+</p>
+
+<a href="contacto.html" class="btn btn-principal">
+Contactar Ahora
+</a>
+
+</div>
+
+</div>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<p>© 2026 Persacom - Ambato, Ecuador</p>
+
+<p>
+Tecnología • Redes • Soporte Técnico • Soluciones Empresariales
+</p>
+
+</footer>
+
+</body>
+</html>
